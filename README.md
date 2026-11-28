@@ -53,6 +53,8 @@ It needs KiCad's own Python. The DRC step also fills the ground zones and saves 
 
     /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
         gen_pcb.py spdif-delay-pico.kicad_pcb
+    /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
+        stitch_ground.py spdif-delay-pico.kicad_pcb     # GND vias so the pours are not dropped
     kicad-cli pcb drc --refill-zones --save-board --severity-all --schematic-parity \
         -o drc.rpt spdif-delay-pico.kicad_pcb
 
