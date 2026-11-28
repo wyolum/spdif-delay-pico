@@ -11,7 +11,7 @@
 | Splitter | BlueRigger 1x2, active (powered) | Justin |
 | DAC | Unbranded optical-to-3.5 mm dongle. Lock to PIO S/PDIF untested | Justin |
 | TV-side fix | Not possible. One optical output, so a TV delay shifts both legs | Earlier chat |
-| OLED module | Same part as Thallium: SH1106, 0x3C, 3.3 V, Adafruit_SH110X on Arduino | Justin + Thallium |
+| OLED module | Legacy part: SH1106, 0x3C, 3.3 V, Adafruit_SH110X on Arduino | Justin + legacy |
 | Parts on hand | Pico 2 W and OLED modules, plenty | Justin |
 | Delay stability | Assumed stable at about 17 ms. Not re-measured. Sound modes may differ; add presets if so | Open, non-blocking |
 
