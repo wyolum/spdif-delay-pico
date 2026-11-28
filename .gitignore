@@ -1,0 +1,17 @@
+# KiCad local state, locks, backups, history
+*-backups/
+*.kicad_prl
+*.lck
+~*.lck
+.history/
+fp-info-cache
+*.bak
+*.log
+kicad/out.net
+kicad/*.pdf
+# Build output
+build/
+*.uf2
+*.elf
+*.bin
+.DS_Store

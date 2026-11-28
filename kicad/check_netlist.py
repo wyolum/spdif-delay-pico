@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Compare a KiCad netlist export against the connections intended by gen_schematic.py.
+
+Usage: kicad-cli sch export netlist -o out.net spdif-delay-pico.kicad_sch
+       python3 check_netlist.py out.net
+Exits non-zero and names every mismatched net if the drawing and the table disagree.
+"""
+import re
+import sys
+from gen_schematic import expected_nets
+
+if len(sys.argv) != 2:
+    sys.exit("usage: check_netlist.py NETLIST.net")
+s = open(sys.argv[1]).read()
+got = {}
+for block in re.split(r"\n\s*\(net \(code", s)[1:]:
+    name = re.search(r'\(name "([^"]+)"\)', block).group(1).lstrip("/")
+    got[name] = sorted(f"{r}.{p}" for r, p in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', block))
+exp = {k: sorted(v) for k, v in expected_nets().items()}
+bad = False
+for net in sorted(exp):
+    if got.get(net) != exp[net]:
+        bad = True
+        print(f"MISMATCH {net}:\n  expected {exp[net]}\n  kicad    {got.get(net)}")
+extra = [n for n in got if n not in exp and not n.startswith("unconnected-")]
+if extra:
+    bad = True
+    print("UNEXPECTED NETS:", {n: got[n] for n in extra})
+if bad:
+    sys.exit("NETLIST CHECK FAILED")
+print(f"netlist OK: {len(exp)} nets match, {sum(n.startswith('unconnected-') for n in got)} deliberate no-connects")
