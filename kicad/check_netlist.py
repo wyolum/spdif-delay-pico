@@ -13,9 +13,9 @@ if len(sys.argv) != 2:
     sys.exit("usage: check_netlist.py NETLIST.net")
 s = open(sys.argv[1]).read()
 got = {}
-for block in re.split(r"\n\s*\(net \(code", s)[1:]:
+for block in re.split(r"\(net\s*\(code", s)[1:]:
     name = re.search(r'\(name "([^"]+)"\)', block).group(1).lstrip("/")
-    got[name] = sorted(f"{r}.{p}" for r, p in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', block))
+    got[name] = sorted(f"{r}.{p}" for r, p in re.findall(r'\(node\s*\(ref "([^"]+)"\)\s*\(pin "([^"]+)"\)', block))
 exp = {k: sorted(v) for k, v in expected_nets().items()}
 bad = False
 for net in sorted(exp):
@@ -26,6 +26,8 @@ extra = [n for n in got if n not in exp and not n.startswith("unconnected-")]
 if extra:
     bad = True
     print("UNEXPECTED NETS:", {n: got[n] for n in extra})
+if not got:
+    sys.exit(f"NETLIST CHECK FAILED: no nets parsed from {sys.argv[1]} (netlist format changed?)")
 if bad:
     sys.exit("NETLIST CHECK FAILED")
 print(f"netlist OK: {len(exp)} nets match, {sum(n.startswith('unconnected-') for n in got)} deliberate no-connects")
