@@ -34,7 +34,7 @@ nothing bench tested, no PCB layout.
 | `docs/2026-11-28_board_routed_front.png`, `_back.png` | First routed board, 110 x 62 mm, back panel edge at the top |
 | `kicad/` | KiCad project. The schematic is generated: edit `gen_schematic.py`, do not hand-edit the `.kicad_sch` |
 | `firmware/` | Empty. pico-sdk + CMake planned |
-| `docs/2026-11-27_*` | Day-one notes. Superseded where they conflict with the 11-28 files |
+| `docs/archive/2026-11-27_*` | Day-one notes. Superseded where they conflict with the 11-28 files |
 
 ## Regenerating the schematic
 

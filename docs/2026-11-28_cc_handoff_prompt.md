@@ -12,7 +12,7 @@ everything you need is in the repo.
 3. `docs/2026-11-28_board_plan.md` (carrier-board concept, bring-up stages, pin assignments)
 4. `docs/2026-11-28_one-box_schematic.pdf` (schematic draft 0.4)
 
-The `docs/2026-11-27_*` files are day-one notes for an abandoned two-box design. Where they
+The `docs/archive/2026-11-27_*` files are day-one notes for an abandoned two-box design. Where they
 conflict with the 11-28 files, the 11-28 files win.
 
 ## What the project is

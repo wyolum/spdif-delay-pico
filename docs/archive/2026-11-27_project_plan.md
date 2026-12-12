@@ -1,7 +1,7 @@
 # Project plan, 2026-11-27
 
 > **Superseded in part (2026-11-28).** The project moved to a one-box design with an I2S DAC, a built-in
-> splitter, a mic and the amp inside. See `2026-11-28_handoff.md` and `2026-11-28_board_plan.md`.
+> splitter, a mic and the amp inside. See `../2026-11-28_handoff.md` and `../2026-11-28_board_plan.md`.
 
 ## Goal
 
@@ -38,7 +38,8 @@ Two candidates. Prototype B first; fall back to A only if B fails its gate.
 - Frame period at 48 kHz: 1/48000 = 20.83 us. 17 ms = 816 frames.
 - Buffer length N = round(fs * (T_target - T_chain)), where T_chain is the box's own latency (measure it).
 - Store the setting in microseconds, convert with the detected fs, so 44.1 kHz sources stay aligned.
-- Precision target: +/- 0.5 ms. Moving the listener's head 34 cm changes the path difference by 1 ms,
+- Precision target: +/- 0.5 ms. 1 ms of sound is 34 cm of path difference, and moving the listener's
+  head 34 cm changes that difference by anywhere from 0 to about 2 ms depending on direction,
   so sample-level alignment is not acoustically meaningful. UI steps: 0.1 ms fine, 1 ms coarse.
 - Memory: 100 ms max at 96 kHz stereo 32-bit = 9600 * 8 = 76.8 kB. Fits in 520 kB RAM.
 
