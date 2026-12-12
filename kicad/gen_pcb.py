@@ -57,13 +57,19 @@ PLACE = {
     # 5 V supply, left side, away from the DAC
     "U5": (90, 5.0, 20.0),
     "D1": (0, 4.0, 44.0),
+    # input protection between the barrel jack and the regulator
+    "F1": (0, 5.0, 27.0),
+    "D3": (0, 4.0, 34.0),
+    # 33 pF on the receiver output, next to U2
+    "C5": (0, 21.0, 13.0),
+    # reset button, toward the front edge
+    "SW1": (0, 43.5, 48.5),
     "J7": (90, 5.0, 49.0),
     "C4": (0, 44.0, 28.0),
     # optical buffer, behind the two TOSLINK jacks
     "U3": (0, 30.5, 16.0),
     "C3": (90, 42.5, 16.0),
     "R1": (0, 29.0, 37.5),
-    "R6": (0, 29.0, 41.0),
     "R2": (0, 29.0, 44.5),
     # front edge: leads to the front panel
     "J4": (90, 10.0, 57.5),
@@ -204,7 +210,7 @@ def build():
 
 
 TRACK, TRACK_POWER, CLEARANCE, ROUTE_CLEARANCE = 0.4, 0.8, 0.2, 0.25
-POWER_CLASS_NETS = ("+12V", "+5V", "VSYS", "+3V3", "GND")
+POWER_CLASS_NETS = ("+12V", "+5V", "VSYS", "+3V3", "GND", "/12V_IN", "/12V_F")
 
 
 def set_rules(board, clearance):

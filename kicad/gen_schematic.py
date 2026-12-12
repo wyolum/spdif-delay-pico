@@ -43,8 +43,8 @@ PICO_NAMES = {
 }
 PICO_NETS = {
     6: "I2C_SDA", 7: "I2C_SCL", 9: "ENC_A", 10: "ENC_B", 11: "ENC_SW", 12: "BTN_BAK",
-    14: "BTN_CNF", 16: "GEN_OE_N", 17: "SPDIF_GEN", 19: "SB_MUTE", 20: "SPDIF_IN",
-    1: "UART_TX", 2: "UART_RX", 31: "IR_OUT",
+    14: "BTN_CNF", 19: "SB_MUTE", 20: "SPDIF_IN",
+    1: "UART_TX", 2: "UART_RX", 30: "RUN", 31: "IR_OUT",
     21: "I2S_DOUT", 22: "I2S_BCK", 24: "I2S_LRCK",
     25: "MIC_SCK", 26: "MIC_WS", 27: "MIC_SD", 32: "LED",
     36: "+3V3", 39: "VSYS",
@@ -58,15 +58,19 @@ pico_pins += [(str(n), PICO_NAMES[n], PICO_NETS.get(n), "R", PY + 41 - n) for n 
 PARTS = {
     # power row
     "J1": dict(kind="box", value="DC in 12 V (barrel)", x=22, w=8,
-               pins=[("1", "+12V", "+12V", "R", 12), ("2", "GND", "GND", "R", 13)]),
+               pins=[("1", "+12V", "12V_IN", "R", 12), ("2", "GND", "GND", "R", 13)]),
+    # Input protection: resettable fuse, then a series Schottky against a reversed supply.
+    # The Pololu module has no reverse-voltage protection (its product page, checked 2026-12-12).
+    "F1": dict(kind="h2", value="Polyfuse 0.5 A hold", x=35, y=12, pins=[("1", "~", "12V_IN"), ("2", "~", "12V_F")]),
+    "D3": dict(kind="h2", value="1N5817", x=47, y=12, pins=[("2", "A", "12V_F"), ("1", "K", "+12V")]),
     # Pololu #5267 (APM81815, 5 V), a legacy part. Pin numbers follow the module's
     # silkscreen order EN, VIN, GND, VOUT. Check any footprint's pad order against the physical module.
-    "U5": dict(kind="box", value="Pololu #5267 5 V buck (APM81815)", x=46, w=10,
+    "U5": dict(kind="box", value="Pololu #5267 5 V buck (APM81815)", x=66, w=10,
                pins=[("1", "EN", None, "L", 11), ("2", "VIN", "+12V", "L", 12), ("3", "GND", "GND", "L", 13),
                      ("4", "VOUT", "+5V", "R", 12)]),
     # KiCad diode and LED footprints number the cathode 1 and the anode 2; D1 and D2 follow that.
-    "D1": dict(kind="h2", value="1N5817", x=64, y=12, pins=[("2", "A", "+5V"), ("1", "K", "VSYS")]),
-    "C4": dict(kind="h2", value="10 uF", x=64, y=17, pins=[("1", "~", "VSYS"), ("2", "~", "GND")]),
+    "D1": dict(kind="h2", value="1N5817", x=84, y=12, pins=[("2", "A", "+5V"), ("1", "K", "VSYS")]),
+    "C4": dict(kind="h2", value="10 uF", x=84, y=17, pins=[("1", "~", "VSYS"), ("2", "~", "GND")]),
     # controller
     "U1": dict(kind="box", value="Raspberry Pi Pico 2 W", x=70, w=14, pins=pico_pins),
     # UI module, pins placed on the same rows as the Pico pins they go to
@@ -82,23 +86,26 @@ PARTS = {
     # Cliff datasheet v1.0 (2016-07-28): 1 Vout, 2 GND, 3 Vcc.
     "U2": dict(kind="box", value="TOSLINK RX (Cliff FCR684205R)", x=22, w=10,
                pins=[("1", "VOUT", "SPDIF_IN", "R", 50), ("3", "VCC", "+3V3", "R", 51), ("2", "GND", "GND", "R", 52)]),
+    # Receiver datasheet asks for about 30 pF from Vout to GND; 33 pF is the nearest stock value.
+    "C5": dict(kind="v2", value="33 pF", x=30, y=47, text="R", pins=[("1", "~", "GND"), ("2", "~", "SPDIF_IN")]),
     "C1": dict(kind="h2", value="0.1 uF, within 7 mm of U2", x=22, y=57, pins=[("1", "~", "+3V3"), ("2", "~", "GND")]),
     "U3": dict(kind="box", value="SN74AHC125N (DIP-14, socketed)", x=47, w=12,
                pins=[("2", "1A", "SPDIF_IN", "L", 56), ("1", "~1OE", "SB_MUTE", "L", 57),
-                     ("5", "2A", "SPDIF_GEN", "L", 59), ("4", "~2OE", "GEN_OE_N", "L", 60),
+                     ("5", "2A", "GND", "L", 59), ("4", "~2OE", "+3V3", "L", 60),
                      ("3", "1Y", "SPDIF_OUT", "R", 56), ("14", "VCC", "+3V3", "R", 57), ("7", "GND", "GND", "R", 58),
-                     ("6", "2Y", "SPDIF_OUT", "R", 59),
+                     ("6", "2Y", None, "R", 59),
                      ("9", "3A", "GND", "R", 61), ("10", "~3OE", "+3V3", "R", 62),
                      ("12", "4A", "GND", "R", 63), ("13", "~4OE", "+3V3", "R", 64),
                      ("8", "3Y", None, "R", 65), ("11", "4Y", None, "R", 66)]),
     "R1": dict(kind="h2", value="10k", x=31, y=62, pins=[("1", "~", "GND"), ("2", "~", "SB_MUTE")]),
-    "R6": dict(kind="h2", value="10k", x=31, y=66, pins=[("1", "~", "+3V3"), ("2", "~", "GEN_OE_N")]),
     "C3": dict(kind="h2", value="0.1 uF", x=47, y=71, pins=[("1", "~", "+3V3"), ("2", "~", "GND")]),
     "R2": dict(kind="h2", value="10k", x=70, y=62, pins=[("1", "~", "SPDIF_OUT"), ("2", "~", "GND")]),
     # Cliff datasheet v2.1 (2023-07-11): 1 GND, 2 Vcc, 3 Vin.
     "U4": dict(kind="box", value="TOSLINK TX (Cliff FCR684205T)", x=72, w=10,
                pins=[("3", "VIN", "SPDIF_OUT", "L", 56), ("2", "VCC", "+3V3", "R", 56), ("1", "GND", "GND", "R", 57)]),
     "C2": dict(kind="h2", value="0.1 uF", x=72, y=67, pins=[("1", "~", "+3V3"), ("2", "~", "GND")]),
+    # reset: RUN to GND
+    "SW1": dict(kind="h2", value="Reset", x=88, y=PY + 11, text="B", pins=[("1", "~", "RUN"), ("2", "~", "GND")]),
     # status LED
     "R5": dict(kind="h2", value="330", x=86, y=PY + 9, pins=[("1", "~", "LED"), ("2", "~", "LED_K")]),
     "D2": dict(kind="h2", value="LED", x=96, y=PY + 9, pins=[("2", "A", "LED_K"), ("1", "K", "GND")]),
@@ -117,7 +124,7 @@ PARTS = {
     # microphone, pins on the same rows as the Pico pins
     # Adafruit #6049 (ICS-43434; #3421 SPH0645LM4H has the same header). Pin numbers are header
     # positions from Adafruit's board file: 3V, GND, BCLK, DOUT, LRCLK, SEL. SEL has a 47k pull-down on the module.
-    "U7": dict(kind="box", value="Adafruit #6049 I2S mic (ICS-43434)", x=97, w=12,
+    "U7": dict(kind="box", value="Adafruit #6049 I2S mic (ICS-43434)", x=103, w=12,
                pins=[("4", "DOUT", "MIC_SD", "L", PY + 14), ("5", "LRCLK", "MIC_WS", "L", PY + 15), ("3", "BCLK", "MIC_SCK", "L", PY + 16),
                      ("1", "3V", "+3V3", "R", PY + 14), ("2", "GND", "GND", "R", PY + 15), ("6", "SEL", "GND", "R", PY + 16)]),
     # delayed path
@@ -153,8 +160,10 @@ FOOTPRINTS = {
     "J1": "Connector_BarrelJack:BarrelJack_Horizontal",
     "J3": _HDR.format(3), "J4": _HDR.format(9), "J5": _HDR.format(3), "J6": _HDR.format(8), "J7": _HDR.format(5),
     "D1": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", "D2": "LED_THT:LED_D3.0mm",
+    "D3": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", "F1": "Fuse:Fuse_Bourns_MF-RHT050",
+    "SW1": "Button_Switch_THT:SW_PUSH_6mm", "C5": _C,
     "C1": _C, "C2": _C, "C3": _C, "C4": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
-    "R1": _R, "R2": _R, "R3": _R, "R4": _R, "R5": _R, "R6": _R,
+    "R1": _R, "R2": _R, "R3": _R, "R4": _R, "R5": _R,
 }
 
 # --------------------------------------------------------------------------
@@ -163,8 +172,11 @@ FOOTPRINTS = {
 # STUBS: power labels on a wire end: (net, x, y, angle).
 # --------------------------------------------------------------------------
 ROUTES = {
-    "+12V": [["J1.1", "U5.2"], [(33, 12), (33, 9)]],
-    "+5V": [["U5.4", "D1.2"], [(56, 12), (56, 9)]],
+    "12V_IN": [["J1.1", "F1.1"]],
+    "12V_F": [["F1.2", "D3.2"]],
+    "+12V": [["D3.1", "U5.2"], [(55, 12), (55, 9)]],
+    "RUN": [["U1.30", "SW1.1"]],
+    "+5V": [["U5.4", "D1.2"], [(76, 12), (76, 9)]],
     "I2C_SDA": [["J4.2", "U1.6"], ["R3.2", (52, PY + 6)]],
     "I2C_SCL": [["J4.3", "U1.7"], ["R4.2", (55, PY + 7)]],
     "ENC_A": [["J4.5", "U1.9"]],
@@ -172,12 +184,10 @@ ROUTES = {
     "ENC_SW": [["J4.4", "U1.11"]],
     "BTN_BAK": [["J4.7", "U1.12"]],
     "BTN_CNF": [["J4.1", "U1.14"]],
-    "SPDIF_IN": [["U2.1", "U1.20"], [(32, 50), (32, 56), "U3.2"]],
+    "SPDIF_IN": [["U2.1", "U1.20"], [(32, 50), (32, 56), "U3.2"], ["C5.2", (30, 50)]],
     "SB_MUTE": [["U1.19", (35, 49), (35, 62), "R1.2"], [(35, 57), "U3.1"]],
-    "SPDIF_GEN": [["U1.17", (57, PY + 17), (57, 51), (38, 51), (38, 59), "U3.5"]],
-    "GEN_OE_N": [["U1.16", (56, PY + 16), (56, 52), (37, 52), (37, 66), "R6.2"], [(37, 60), "U3.4"]],
     "IR_OUT": [["U1.31", "U8.1"]],
-    "SPDIF_OUT": [["U3.3", "U4.3"], ["U3.6", (62, 59), (62, 56)], [(64, 56), (64, 62), "R2.1"]],
+    "SPDIF_OUT": [["U3.3", "U4.3"], [(64, 56), (64, 62), "R2.1"]],
     "LED": [["U1.32", "R5.1"]],
     "LED_K": [["R5.2", "D2.2"]],
     "MIC_SD": [["U1.27", "U7.4"]],
@@ -189,26 +199,27 @@ ROUTES = {
     "LINE_L": [["U6.6", "J3.1"]],
     "LINE_R": [["U6.8", "J3.2"]],
 }
-JUNCTIONS = [(33, 12), (56, 12), (52, PY + 6), (55, PY + 7), (32, 50), (35, 57), (62, 56), (64, 56), (37, 60)]
+JUNCTIONS = [(55, 12), (76, 12), (30, 50), (52, PY + 6), (55, PY + 7), (32, 50), (35, 57), (64, 56)]
 NETLABELS = [
     ("I2C_SDA", 47.5, PY + 6), ("I2C_SCL", 47.5, PY + 7), ("ENC_A", 48, PY + 9), ("ENC_B", 48, PY + 10),
     ("ENC_SW", 48, PY + 11), ("BTN_BAK", 48, PY + 12), ("BTN_CNF", 48, PY + 14),
-    ("SB_MUTE", 48, 49), ("SPDIF_IN", 40, 50), ("SPDIF_OUT", 56, 56), ("SPDIF_GEN", 44, 51), ("GEN_OE_N", 44, 52), ("IR_OUT", 103, PY + 10),
+    ("SB_MUTE", 48, 49), ("SPDIF_IN", 40, 50), ("SPDIF_OUT", 56, 56), ("IR_OUT", 103, PY + 10),
     ("LED", 79, PY + 9), ("MIC_SD", 80, PY + 14), ("MIC_WS", 80, PY + 15), ("MIC_SCK", 80, PY + 16),
     ("I2S_LRCK", 87, 55), ("I2S_BCK", 87, 56), ("I2S_DOUT", 87, 57),
     ("LINE_L", 110, 55), ("LINE_R", 110, 56),
     ("LED_K", 90, PY + 9),
+    ("12V_IN", 27.2, 12), ("12V_F", 39.2, 12), ("RUN", 79.5, PY + 11),
 ]
-STUBS = [("+5V", 56, 9, 90), ("+12V", 33, 9, 90)]
+STUBS = [("+5V", 76, 9, 90), ("+12V", 55, 9, 90)]
 NOTES = [
-    (14, 6, "POWER  One 12 V wall wart, split outside the box by a 5.5 mm barrel splitter: one leg to the amp, one to J1. U5 (legacy Pololu module) makes 5 V; EN floats, it self-enables. D1 lets USB stay plugged in. The DAC runs from VSYS, so it works on USB power alone."),
+    (14, 6, "POWER  One 12 V wall wart, split outside the box by a 5.5 mm barrel splitter: one leg to the amp, one to J1. F1 and D3 guard against a short or a reversed plug. U5 (legacy Pololu module) makes 5 V; EN floats, it self-enables. D1 lets USB stay plugged in. The DAC runs from VSYS, so it works on USB power alone."),
     (14, 26, "USER INTERFACE  Legacy module and pins. J4 pin numbers are header positions 1-9 (CON SDA SCL PSH TRA TRB BAK GND VCC)."),
     (14, 78, "OPTICAL  Light in at U2 becomes a 3.3 V logic signal. It tees: up into the Pico (decode + delay), and through U3 channel 1 to U4 (bit-exact copy to the soundbar)."),
-    (14, 80, "U3 channel 2 is the stretch goal: a Pico-generated (delayed) optical feed. R6 holds it off, R1 holds channel 1 on, so the board passes audio with no firmware."),
+    (14, 80, "R1 holds U3 channel 1 on, so the board passes audio with no firmware. GP14 high mutes the soundbar feed. Channels 2 to 4 are unused and tied off."),
     (88, 50, "DELAYED PATH  Pico ring buffer -> I2S -> DAC -> amp. Volume is scaled digitally in firmware."),
     (84, 26, "MIC, STATUS LED, IR  The Pico clocks the mic, so its samples line up with the audio it is sending."),
     (109, 64, "BRING-UP HEADERS  J6 for a logic analyser, J7 for a meter, J5 for serial debug."),
-    (84, 82, "DRAFT 0.7, 2026-11-28. Not bench tested. U2/U4 pins are from the Cliff datasheets; U6/U7 pin numbers are header positions from Adafruit's board files."),
+    (84, 82, "DRAFT 0.8, 2026-12-12. Not bench tested. U2/U4 pins are from the Cliff datasheets; U6/U7 pin numbers are header positions from Adafruit's board files."),
     (84, 84, "R3/R4: omit if the OLED module already has I2C pull-ups. All GND labels are one net; return analog ground at the DAC. U6 pins 9-14 are strapped on the module."),
 ]
 
@@ -316,7 +327,7 @@ def build():
 
     o = []
     o.append(f"(kicad_sch (version 20230121) (generator eeschema)\n  (uuid {ROOT_UUID})\n  (paper \"A3\")")
-    o.append("  (title_block (title \"spdif-delay-pico: one-box system\") (date \"2026-11-28\") (rev \"0.7 DRAFT\")"
+    o.append("  (title_block (title \"spdif-delay-pico: one-box system\") (date \"2026-12-12\") (rev \"0.8 DRAFT\")"
              " (comment 1 \"Optical in, buffered optical out, delayed line out to amp, mic, OLED/encoder\")"
              " (comment 2 \"Generated by kicad/gen_schematic.py. Not bench tested.\"))")
     o.append("  (lib_symbols")
@@ -397,7 +408,10 @@ def build():
             rpos, vpos = (tx, sy - 0.5, just), (tx, sy + 0.6, just)
         else:
             sx, sy = p["x"], top
-            rpos, vpos = (x0, top - 1.7, " (justify left)"), (x0, top - 0.6, " (justify left)")
+            if p.get("text") == "B":
+                rpos, vpos = (x0, bot + 0.9, " (justify left)"), (x0, bot + 2.0, " (justify left)")
+            else:
+                rpos, vpos = (x0, top - 1.7, " (justify left)"), (x0, top - 0.6, " (justify left)")
         o.append(f"  (symbol (lib_id {q('sd:' + ref)}) (at {X(sx)} {Y(sy)} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {uid('sym', ref)})")
         o.append(f"    (property \"Reference\" {q(ref)} (at {X(rpos[0])} {Y(rpos[1])} 0) {fnt(rpos[2])})")
         o.append(f"    (property \"Value\" {q(p['value'])} (at {X(vpos[0])} {Y(vpos[1])} 0) {fnt(vpos[2], 1.0)})")

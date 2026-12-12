@@ -333,6 +333,14 @@
       {
         "netclass": "Power",
         "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/12V_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/12V_F"
       }
     ]
   },

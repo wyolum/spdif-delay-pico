@@ -1,6 +1,6 @@
 # Parts order, 2026-11-28
 
-One order covering every bring-up stage. Matches schematic draft 0.7.
+One order covering every bring-up stage. Matches schematic draft 0.8.
 
 How each price and stock figure was checked is in the last column:
 
@@ -32,10 +32,13 @@ DigiKey, Mouser and Newark refuse automated access, so nothing from them is live
 
 | Qty | Part | Used as | Checked |
 |---|---|---|---|
-| 5 | 1N5817 Schottky | D1 (1 used) | none |
+| 5 | 1N5817 Schottky | D1, D3 (2 used) | none |
+| 2 | Bourns MF-RHT050 radial polyfuse | F1. KiCad's footprint text gives 0.5 A hold, 0.92 A trip. Voltage rating not checked: the Bourns datasheet would not load | none |
+| 5 | 33 pF ceramic, radial, 5 mm pitch | C5. The receiver datasheet asks for about 30 pF | none |
+| 0 | 6 mm tactile switch, through-hole | SW1. On hand per the parts inventory (TS-1109, 5 pcs); not test-fitted to the footprint | none |
 | 5 | 0.1 uF ceramic, radial | C1, C2, C3 | none |
 | 2 | 10 uF, radial | C4 | none |
-| 5 | 10k resistor, 1/4 W | R1, R2, R6 | none |
+| 5 | 10k resistor, 1/4 W | R1, R2 | none |
 | 5 | 4.7k resistor, 1/4 W | R3, R4 | none |
 | 5 | 330 ohm resistor, 1/4 W | R5 | none |
 | 2 | 3 mm LED | D2 | none |

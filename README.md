@@ -20,7 +20,7 @@ The soundbar's processing makes it about 17 ms late, so the box delays the Bose 
 
 ## Status (2026-11-28)
 
-Design only. Schematic draft 0.7 passes a netlist check. No parts ordered, no firmware,
+Design only. Schematic draft 0.8 passes a netlist check. No parts ordered, no firmware,
 nothing bench tested, no PCB layout.
 
 ## Layout of this repo
@@ -29,9 +29,9 @@ nothing bench tested, no PCB layout.
 |---|---|
 | `docs/2026-11-28_handoff.md` | Where things stand and what to do next |
 | `docs/2026-11-28_board_plan.md` | Carrier-board concept, bring-up stages, pin assignments |
-| `docs/2026-11-28_one-box_schematic.pdf` | Schematic draft 0.7 |
+| `docs/2026-12-12_one-box_schematic.pdf` | Schematic draft 0.8 |
 | `docs/2026-11-28_parts_order.md` | Parts order for all stages, with how each figure was checked |
-| `docs/2026-11-28_board_routed_front.png`, `_back.png` | First routed board, 110 x 62 mm, back panel edge at the top |
+| `docs/2026-12-12_board_routed_front.png`, `_back.png` | Routed board, 110 x 62 mm, back panel edge at the top |
 | `kicad/` | KiCad project. The schematic is generated: edit `gen_schematic.py`, do not hand-edit the `.kicad_sch` |
 | `firmware/` | Empty. pico-sdk + CMake planned |
 | `docs/archive/2026-11-27_*` | Day-one notes. Superseded where they conflict with the 11-28 files |
@@ -44,7 +44,7 @@ nothing bench tested, no PCB layout.
     kicad-cli sch export netlist -o out.net spdif-delay-pico.kicad_sch
     python3 check_netlist.py out.net        # must print "netlist OK"
     python3 check_footprints.py             # must print "footprints OK"
-    kicad-cli sch export pdf -o ../docs/2026-11-28_one-box_schematic.pdf spdif-delay-pico.kicad_sch
+    kicad-cli sch export pdf -o ../docs/2026-12-12_one-box_schematic.pdf spdif-delay-pico.kicad_sch
 
 The board is generated too: placement from `gen_pcb.py`, tracks from Freerouting
 (`freerouting-cli` v2.6.0 on PATH, from github.com/freerouting/freerouting/releases).

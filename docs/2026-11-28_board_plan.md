@@ -1,6 +1,6 @@
 # Carrier board plan, 2026-11-28
 
-Schematic: `kicad/spdif-delay-pico.kicad_sch`, draft 0.7 (PDF in this folder). Board routed, not yet reviewed or ordered.
+Schematic: `kicad/spdif-delay-pico.kicad_sch`, draft 0.8 (PDF in this folder). Board routed, not yet reviewed or ordered.
 
 ## Board concept
 
@@ -21,6 +21,9 @@ so bring-up is "plug in the next thing", and a dead part is swapped without sold
 | J1 | 12 V in (one leg of an external 5.5 mm barrel splitter; the other leg feeds the amp) | Barrel jack |
 | J3 | Line out to the amp | 3-pin header (or use the DAC board's own jack) |
 | J5, J6, J7 | UART, logic-analyser and power test headers | 0.1 in pin headers |
+| F1, D3 | Polyfuse (0.5 A hold) and series 1N5817 on the 12 V input | Soldered |
+| C5 | 33 pF from the receiver output to ground | Soldered, next to U2 |
+| SW1 | Reset button, RUN to ground | Soldered, 6 mm tactile |
 
 ## Bring-up stages
 
@@ -28,13 +31,13 @@ Power comes from the Pico's USB port through stage 6. The Pololu and 12 V arrive
 
 | Stage | Add to the board | Test | Pass |
 |---|---|---|---|
-| 1 | U1 sockets + Pico, U2, C1, J5, J6, J7, R5, D2 | Pico decodes the TV's optical signal | Lock at 48 kHz for an hour. SPDIF_IN visible on J6 pin 1 |
+| 1 | U1 sockets + Pico, U2, C1, C5, SW1, J5, J6, J7, R5, D2 | Pico decodes the TV's optical signal | Lock at 48 kHz for an hour. SPDIF_IN visible on J6 pin 1 |
 | 2 | U6 (DAC), cable to the amp | Passthrough audio | An hour of music with no clicks. I2S signals visible on J6 pins 3-5 |
 | 3 | Firmware only | Delay buffer, T_box measurement | T_box under 17 ms. Tick test under 0.5 ms. Sounds right |
 | 4 | J4 + OLED module, R3/R4 if needed, U8 if IR is chosen | Knob mode, flash storage | Delay survives a power cycle |
 | 5 | U7 (mic) | Active mode: acquire, then track | Within 0.5 ms of the knob setting |
-| 6 | U3 in its socket, U4, C2, C3, R1, R2, R6 | Built-in splitter, BlueRigger retired | Soundbar plays with the Pico powered and no firmware loaded |
-| 7 | U5, D1, C4, J1 | Single 12 V supply | With the Pico out, +12V and +5V correct on J7 and VSYS a diode drop below +5V (+3V3 reads 0 V, the Pico makes it). Pico in, +3V3 correct. Then no hum at the couch |
+| 6 | U3 in its socket, U4, C2, C3, R1, R2 | Built-in splitter, BlueRigger retired | Soundbar plays with the Pico powered and no firmware loaded |
+| 7 | U5, D1, C4, J1, F1, D3 | Single 12 V supply | With the Pico out, +12V (a diode drop below the supply) and +5V correct on J7 and VSYS a diode drop below +5V (+3V3 reads 0 V, the Pico makes it). Pico in, +3V3 correct. Then no hum at the couch |
 | 8 | Enclosure | Daily use | A week without touching it |
 
 Until stage 6 the BlueRigger keeps feeding the soundbar, so the soundbar path is never at risk.
@@ -47,17 +50,20 @@ Pico's 3V3_OUT. The soundbar feed survives a firmware crash, not an unplugged Pi
 
 - **DAC on VSYS, not +5V.** On USB power the Pololu rail is dead (D1 blocks it), so the DAC takes
   the Pico's own supply rail. It then works in stages 2 to 6 without the 12 V supply.
-- **Board passes audio with no firmware.** R1 holds buffer channel 1 enabled and R6 holds channel 2
-  disabled, so the soundbar feed works with blank or crashed firmware. The Pico must still be
+- **Board passes audio with no firmware.** R1 holds buffer channel 1 enabled, so the
+  soundbar feed works with blank or crashed firmware. The Pico must still be
   plugged in and powered, because it supplies +3V3 to the optical parts.
-- **Stretch goal reserved.** Buffer channel 2 (GP13 data, GP12 enable) lets a later firmware drive
-  the optical output with a Pico-generated, delayed signal. No hardware change needed.
+- **Stretch goal dropped (Justin, 2026-12-12).** No delay on the optical feed. Buffer channels 2
+  to 4 are tied off, R6 is removed, and GP12 and GP13 are free (draft 0.8).
+- **Input protection (draft 0.8, from the 2026-12-09 review).** F1 limits a short on the board and D3
+  blocks a reversed plug. The Pololu module has no reverse-voltage protection of its own (its
+  product page, checked 2026-12-12). 1N5817 is rated 20 V reverse, so it suits a 12 V supply only.
 - **Three test headers.** J6 exposes seven signals plus ground for a logic analyser, J7 the four
   rails for a meter, J5 a serial port for debug text.
 - **Pololu tested alone first.** In stage 7, plug in U5 with the Pico removed and read J7 before
   anything else sees 5 V.
 
-## Pin assignments (draft 0.7, unchanged since 0.4)
+## Pin assignments (draft 0.8)
 
 | GPIO | Signal | GPIO | Signal |
 |---|---|---|---|
@@ -66,7 +72,7 @@ Pico's 3V3_OUT. The soundbar feed survives a firmware crash, not an unplugged Pi
 | GP6 / GP7 | Encoder A / B | GP19 / GP20 / GP21 | Mic clock / word select / data |
 | GP8 | Knob press | GP26 | IR receiver |
 | GP9 / GP10 | BACK / CONFIRM | GP27 | Status LED |
-| GP12 | Generated-feed enable (stretch) | GP13 | Generated S/PDIF (stretch) |
+| GP12 | Free | GP13 | Free |
 | GP14 | Soundbar mute | GP15 | S/PDIF in |
 
 ## Blocked on before layout
