@@ -8,6 +8,10 @@ fp-info-cache
 *.bak
 *.log
 kicad/out.net
+kicad/drc.rpt
+*.dsn
+*.ses
+*.freerouting.log
 kicad/*.pdf
 # Build output
 build/
