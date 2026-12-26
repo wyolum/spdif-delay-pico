@@ -18,10 +18,10 @@ The soundbar's processing makes it about 17 ms late, so the box delays the Bose 
   cross-correlation against the known signal, then track it).
 - Replaces the BlueRigger splitter and the DAC dongle, and houses the existing Lepy LP-2020A amp.
 
-## Status (2026-11-28)
+## Status (2026-12-12, draft 0.8)
 
-Design only. Schematic draft 0.8 passes a netlist check. No parts ordered, no firmware,
-nothing bench tested, no PCB layout.
+Design only. Schematic draft 0.8 passes the netlist check and ERC, and the carrier board is routed.
+No boards or parts ordered, no firmware, nothing bench tested.
 
 ## Layout of this repo
 

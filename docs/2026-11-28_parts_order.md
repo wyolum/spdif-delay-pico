@@ -33,7 +33,7 @@ DigiKey, Mouser and Newark refuse automated access, so nothing from them is live
 | Qty | Part | Used as | Checked |
 |---|---|---|---|
 | 5 | 1N5817 Schottky | D1, D3 (2 used) | none |
-| 2 | Bourns MF-RHT050 radial polyfuse | F1. KiCad's footprint text gives 0.5 A hold, 0.92 A trip. Voltage rating not checked: the Bourns datasheet would not load | none |
+| 2 | Bourns MF-RHT050 radial polyfuse | F1. KiCad's footprint text gives 0.5 A hold, 0.92 A trip. Rated 30 V, 40 A max per the Bourns table (read on a datasheet mirror, 2026-12-26), so it suits 12 V, 5 A | none |
 | 5 | 33 pF ceramic, radial, 5 mm pitch | C5. The receiver datasheet asks for about 30 pF | none |
 | 0 | 6 mm tactile switch, through-hole | SW1. On hand per the parts inventory (TS-1109, 5 pcs); not test-fitted to the footprint | none |
 | 5 | 0.1 uF ceramic, radial | C1, C2, C3 | none |
@@ -71,8 +71,7 @@ Excludes shipping, tax and every line marked "none".
    the whole list is one cart.
 3. **DAC to amp cable.** The DAC board has its own 3.5 mm jack, so J3 on the carrier may not be
    needed. Which input the amp takes, and the cable for it, is not on this list.
-4. **30 pF on the receiver output.** The FCR684205R datasheet asks for 30 pF from Vout to GND.
-   The schematic does not have it. Add a few 30 pF (or 33 pF) ceramics if it goes in.
+4. ~~**30 pF on the receiver output.**~~ Done in draft 0.8: C5, 33 pF.
 5. **Small parts on hand.** Resistors, capacitors, headers and LEDs may already be in the shop.
 
 ## Where the pin facts came from

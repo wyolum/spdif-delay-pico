@@ -33,7 +33,7 @@ Power comes from the Pico's USB port through stage 6. The Pololu and 12 V arrive
 |---|---|---|---|
 | 1 | U1 sockets + Pico, U2, C1, C5, SW1, J5, J6, J7, R5, D2 | Pico decodes the TV's optical signal | Lock at 48 kHz for an hour. SPDIF_IN visible on J6 pin 1 |
 | 2 | U6 (DAC), cable to the amp | Passthrough audio | An hour of music with no clicks. I2S signals visible on J6 pins 3-5 |
-| 3 | Firmware only | Delay buffer, T_box measurement | T_box under 17 ms. Tick test under 0.5 ms. Sounds right |
+| 3 | Firmware only | Delay buffer, T_box measurement | T_box at or under 5 ms (target; about 17 ms is the hard limit). Tick test under 0.5 ms. Sounds right |
 | 4 | J4 + OLED module, R3/R4 if needed, U8 if IR is chosen | Knob mode, flash storage | Delay survives a power cycle |
 | 5 | U7 (mic) | Active mode: acquire, then track | Within 0.5 ms of the knob setting |
 | 6 | U3 in its socket, U4, C2, C3, R1, R2 | Built-in splitter, BlueRigger retired | Soundbar plays with the Pico powered and no firmware loaded |

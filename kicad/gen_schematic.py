@@ -166,6 +166,25 @@ FOOTPRINTS = {
     "R1": _R, "R2": _R, "R3": _R, "R4": _R, "R5": _R,
 }
 
+# Electrical pin types, so ERC can catch two outputs on one net or an input that nothing drives.
+# Anything not listed is "passive": passives, headers, and supply inputs (typing those would need
+# PWR_FLAG symbols after F1 and D3).
+PIN_TYPES = {
+    "U1.36": "power_out",                                   # 3V3_OUT
+    "U1.30": "input",                                       # RUN
+    "U2.1": "output",
+    "U3.3": "tri_state", "U3.6": "tri_state", "U3.8": "tri_state", "U3.11": "tri_state",
+    **{f"U3.{n}": "input" for n in (1, 2, 4, 5, 9, 10, 12, 13)},
+    "U4.3": "input",
+    "U5.4": "power_out",
+    "U6.3": "input", "U6.4": "input", "U6.5": "input", "U6.6": "output", "U6.8": "output",
+    "U7.3": "input", "U7.5": "input", "U7.6": "input", "U7.4": "tri_state",
+    "U8.1": "output",
+}
+for _n, _name in PICO_NAMES.items():
+    if _name.startswith("GP"):
+        PIN_TYPES[f"U1.{_n}"] = "bidirectional"
+
 # --------------------------------------------------------------------------
 # Routes: net -> list of polylines. A point is (x, y) or "REF.PIN".
 # JUNCTIONS: tee points. NETLABELS: (net, x, y) text on a wire.
@@ -281,6 +300,9 @@ def build():
     for ref in FOOTPRINTS:
         if ref not in PARTS:
             errors.append(f"FOOTPRINTS names {ref}, which is not a part")
+    for key in PIN_TYPES:
+        if key not in ends:
+            errors.append(f"PIN_TYPES names {key}, which is not a pin")
     routed = set()
     wires = []
     for net, polys in ROUTES.items():
@@ -361,7 +383,8 @@ def build():
         for num, name, side, y in pinlist:
             px = (x0 - cx - 1) if side == "L" else (x1 - cx + 1)
             ang = 0 if side == "L" else 180
-            o.append(f"        (pin passive line (at {mm(px)} {mm(-(y - top))} {ang}) (length {mm(1)})"
+            ptype = PIN_TYPES.get(f"{ref}.{num}", "passive")
+            o.append(f"        (pin {ptype} line (at {mm(px)} {mm(-(y - top))} {ang}) (length {mm(1)})"
                      f" (name {q(name)} {fnt()}) (number {q(num)} {fnt(size=1.0)}))")
         o.append("      )\n    )")
     o.append("  )")

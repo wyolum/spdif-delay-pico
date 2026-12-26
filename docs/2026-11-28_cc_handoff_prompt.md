@@ -1,5 +1,8 @@
 # Claude Code handoff prompt, 2026-11-28
 
+> Kept for history. The "State" and "Do these first" sections describe 2026-11-28, before the board was
+> laid out. For the current state read `2026-11-28_handoff.md`.
+
 You are picking up the spdif-delay-pico project in `~/code/spdif-delay-pico`
 (GitHub: wyolum/spdif-delay-pico, public, branch main). It was designed over two days in a
 chat session that could not run this Mac's tools. You can. You have no memory of that session;
@@ -22,7 +25,8 @@ optical output. The soundbar is about 17 ms late, so the box delays the Bose pat
 bit-exact optical copy out to the soundbar, and a Pico 2 W that decodes S/PDIF, delays it in a
 ring buffer, and plays it through an I2S DAC into the existing Lepy LP-2020A amp. A mic enables an
 "active" mode (acquire the offset by cross-correlation against the known signal, then track);
-"knob" mode sets the delay by hand. Hard constraint: the box's own latency must be under 17 ms.
+"knob" mode sets the delay by hand. The box's own
+latency has a 5 ms target (set 2026-12-26) and must stay under about 17 ms.
 
 ## State
 
