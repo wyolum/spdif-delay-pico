@@ -1,11 +1,11 @@
-# spdif-delay-pico
+# SyncUp
 
-One box that lets a Yamaha ATS-1090 soundbar and a pair of passive Bose speakers play together.
-The soundbar's processing makes it about 17 ms late, so the box delays the Bose path to match.
+SyncUp (repo and KiCad project: spdif-delay-pico) is one box that lets a Yamaha ATS-1090 soundbar and a pair of passive Bose speakers play together.
+The soundbar's processing makes it about 17 ms late, so SyncUp delays the Bose path to match.
 
 **Start here:** `docs/2026-11-28_handoff.md` (state, decisions, next step).
 
-## What the box is
+## What SyncUp is
 
     TV optical in --> receiver --+--> buffer --> transmitter --> soundbar (undelayed, bit-exact)
                                  |

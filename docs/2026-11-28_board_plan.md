@@ -1,4 +1,4 @@
-# Carrier board plan, 2026-11-28
+# SyncUp carrier board plan, 2026-11-28
 
 Schematic: `kicad/spdif-delay-pico.kicad_sch`, draft 0.8 (PDF in this folder). Board routed, not yet reviewed or ordered.
 
@@ -82,7 +82,7 @@ Pico's 3V3_OUT. The soundbar feed survives a firmware crash, not an unplugged Pi
    Still open: both jack footprints checked against physical parts with a 1:1 print.
 3. Pololu #5267 footprint checked against a physical module (pad order EN, VIN, GND, VOUT).
 4. ~~Board outline: does the amp go under, beside, or separate from this board in the enclosure?~~
-   Decided 2026-11-28: the amp stays in its own case and this project's enclosure sits on top of it.
+   Decided 2026-11-28: the amp stays in its own case and the SyncUp enclosure sits on top of it.
    Amp case depth, front to back: 92.1 mm by caliper (2026-11-28), not counting knobs or rear terminals.
    Amp case height: 40 mm (Justin, 2026-11-28).
    Panels (2026-11-28): both TOSLINK jacks, the DAC's 3.5 mm jack and the 12 V jack face the back.

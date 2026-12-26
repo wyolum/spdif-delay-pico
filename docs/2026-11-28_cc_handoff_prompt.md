@@ -20,8 +20,8 @@ conflict with the 11-28 files, the 11-28 files win.
 
 ## What the project is
 
-One box that lets a Yamaha ATS-1090 soundbar and passive Bose speakers play together from a TV's
-optical output. The soundbar is about 17 ms late, so the box delays the Bose path: optical in,
+SyncUp is one box that lets a Yamaha ATS-1090 soundbar and passive Bose speakers play together from a TV's
+optical output. The soundbar is about 17 ms late, so SyncUp delays the Bose path: optical in,
 bit-exact optical copy out to the soundbar, and a Pico 2 W that decodes S/PDIF, delays it in a
 ring buffer, and plays it through an I2S DAC into the existing Lepy LP-2020A amp. A mic enables an
 "active" mode (acquire the offset by cross-correlation against the known signal, then track);

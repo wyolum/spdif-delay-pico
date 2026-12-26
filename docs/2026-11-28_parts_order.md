@@ -1,4 +1,4 @@
-# Parts order, 2026-11-28
+# SyncUp parts order, 2026-11-28
 
 One order covering every bring-up stage. Matches schematic draft 0.8.
 
