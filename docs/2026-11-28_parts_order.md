@@ -55,7 +55,7 @@ DigiKey, Mouser and Newark refuse automated access, so nothing from them is live
 | 1 | 1x4 female socket strip | U5 | none |
 | 1 | 1x9 pin header | J4 | none |
 | 2 | 1x40 breakaway pin header | J5 to J11, 48 pins in all | none |
-| 1 | 10k x6 bussed resistor pack, SIP-7 (pin 1 common) | RN1. Part number and stock not checked | none |
+| 1 | Bourns 4607X-101-103LF, 6x 10k bussed resistor pack, SIP-7 (pin 1 common), 2 % | RN1. DigiKey 4607X-101-103LF-ND. Leads (0.60 x 0.30 mm max) and pitch checked against the footprint in the Bourns datasheet. Match the pin 1 mark to the square pad | snippet (2026-12-31): about 1,200 in stock, $0.37 |
 | 1 | 5.5 mm barrel Y-splitter, 1 female to 2 male | Wall wart to amp and J1 | none |
 | 1 | DC barrel jack, through-hole | J1 | none |
 

@@ -24,7 +24,7 @@ so bring-up is "plug in the next thing", and a dead part is swapped without sold
 | J8, J9 | Spare Pico pins: GP2, GP3, GP11, GP12, GP13 (J8); VBUS, 3V3_EN, ADC_VREF, GP28, GP22 (J9). Each has 3V3 and GND | 1x7 pin headers |
 | J10 | Spare buffer channels 2 to 4 of U3, plus GND | 1x10 pin header |
 | J11 | The DAC module's six option pins, plus GND | 1x7 pin header |
-| RN1 | 6x 10k bussed resistor pack: holds the spare buffers off and their inputs high | Soldered, SIP-7 |
+| RN1 | Bourns 4607X-101-103LF, 6x 10k bussed resistor pack: holds the spare buffers off and their inputs high | Soldered, SIP-7 |
 | F1, D3 | Polyfuse (0.5 A hold) and series 1N5817 on the 12 V input | Soldered |
 | C5 | 33 pF from the receiver output to ground | Soldered, next to U2 |
 | R7, R8, R9 | 47, 68 and 47 ohm series resistors on the optical out, mic clock and DAC bit clock | Soldered, each next to the pin that drives it |
