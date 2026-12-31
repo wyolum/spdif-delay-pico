@@ -9,13 +9,18 @@ Sources for the geometry (none checked against a physical part yet):
       pages of the Cliff datasheets (R v1.0 2016-07-28, T v2.1 2023-07-11). Both parts share one layout.
   Adafruit #6250 / #6251: pad positions parsed from Adafruit's Eagle board file,
       github.com/adafruit/Adafruit-PCM510x-I2S-DAC-PCB.
+  Pico: KiCad's own Module:RaspberryPi_Pico_Common_THT (KiCad libraries, CC-BY-SA 4.0 with the design
+      exception), copied with the printed outline cut back where the USB end passes the board edge.
+Printed outlines stop short of the board edge, so none is clipped: these parts all hang over it.
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, "spdif_delay.pretty")
 P = 2.54
+STOCK = os.environ.get("KICAD_FOOTPRINT_DIR", "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints")
 
 
 def text(kind, value, x, y, layer):
@@ -68,7 +73,9 @@ def cliff_toslink():
         b.append(npth(x, y, 2.05))
     b += rect(-half, front, half, back, "F.Fab", 0.1)
     b += rect(-4.75, nose, 4.75, front, "F.Fab", 0.1)
-    b += rect(-half - 0.12, front - 0.12, half + 0.12, back + 0.12, "F.SilkS", 0.12)
+    w, edge = half + 0.12, -4.2                          # the board edge is 4.44 mm in front of the pins
+    b += [line(-w, edge, -w, back + 0.12, "F.SilkS", 0.12), line(-w, back + 0.12, w, back + 0.12, "F.SilkS", 0.12),
+          line(w, back + 0.12, w, edge, "F.SilkS", 0.12)]
     b += rect(-half - 0.5, nose - 0.5, half + 0.5, back + 0.5, "F.CrtYd", 0.05)
     b.append(text("user", "JACK", 0, front - 1.1, "F.Fab"))
     return footprint("Cliff_FCR684205", "Cliff FCR684205R / FCR684205T TOSLINK jack, 3 pins, 3 pegs. "
@@ -94,7 +101,8 @@ def adafruit_pcm510x():
         b.append(pad(str(9 + i), ex(21.59 - i * P), ey(17.78), (1.7, 1.7), 1.0))
     b += rect(ex(0), ey(0), ex(30.48), ey(20.32), "F.Fab", 0.1)
     b += rect(ex(30.48), ey(10.16 - 3.2), ex(32.45), ey(10.16 + 3.2), "F.Fab", 0.1)
-    b += rect(ex(0) - 0.12, ey(0) + 0.12, ex(30.48) + 0.12, ey(20.32) - 0.12, "F.SilkS", 0.12)
+    x0, x1, y0, y1 = ex(0) - 0.12, ex(30.48) - 0.25, ey(0) + 0.12, ey(20.32) - 0.12     # open at the board edge
+    b += [line(x1, y0, x0, y0, "F.SilkS", 0.12), line(x0, y0, x0, y1, "F.SilkS", 0.12), line(x0, y1, x1, y1, "F.SilkS", 0.12)]
     b += rect(ex(0) - 0.5, ey(0) + 0.5, ex(32.45) + 0.5, ey(20.32) - 0.5, "F.CrtYd", 0.05)
     b.append(text("user", "3.5mm JACK", ex(26.0), ey(10.16) - 4.2, "F.Fab"))
     b.append(text("user", "VIN", ex(6.35), ey(2.54) - 1.8, "F.SilkS"))
@@ -103,7 +111,36 @@ def adafruit_pcm510x():
                      "1x6 socket row, rows 15.24 mm apart. Generated from Adafruit's board file, not checked on a part.", b)
 
 
-FOOTPRINTS = {"Cliff_FCR684205": cliff_toslink, "Adafruit_PCM510x_6250_6251": adafruit_pcm510x}
+def pico():
+    """KiCad's stock Pico footprint with the front silkscreen cut at y = -1.65 (the board edge is at -1.905)."""
+    name, cut = "RaspberryPi_Pico_Common_THT", -1.65
+    path = os.path.join(STOCK, "Module.pretty", name + ".kicad_mod")
+    if not os.path.isfile(path):
+        sys.exit(f"FOOTPRINT GENERATION FAILED: stock footprint missing: {path}")
+    changed = 0
+
+    def trim(m):
+        nonlocal changed
+        block = m.group(0)
+        if '"F.SilkS"' not in block:
+            return block
+        (x1, y1), (x2, y2) = [tuple(map(float, re.search(rf"\({k} (\S+) (\S+)\)", block).groups())) for k in ("start", "end")]
+        if min(y1, y2) >= cut:
+            return block
+        changed += 1
+        if max(y1, y2) <= cut:
+            return ""
+        if x1 != x2:
+            sys.exit("FOOTPRINT GENERATION FAILED: a slanted Pico outline crosses the board edge")
+        return block.replace(f"(start {x1:g} {y1:g})", f"(start {x1:g} {max(y1, cut):g})").replace(f"(end {x2:g} {y2:g})", f"(end {x2:g} {max(y2, cut):g})")
+    text_in = open(path).read()
+    out = re.sub(r"\t\(fp_line\n.*?\n\t\)\n", trim, text_in, flags=re.S)
+    if not changed:
+        sys.exit("FOOTPRINT GENERATION FAILED: found no Pico outline past the board edge (stock footprint changed?)")
+    return out.replace(f'(footprint "{name}"', '(footprint "Pico_board_edge"', 1).replace('(descr "', '(descr "KiCad stock footprint, outline cut at the board edge by gen_footprints.py. ', 1)
+
+
+FOOTPRINTS = {"Pico_board_edge": pico, "Cliff_FCR684205": cliff_toslink, "Adafruit_PCM510x_6250_6251": adafruit_pcm510x}
 
 if __name__ == "__main__":
     if len(sys.argv) != 1:

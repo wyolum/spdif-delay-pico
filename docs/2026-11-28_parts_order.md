@@ -1,6 +1,6 @@
 # SyncUp parts order, 2026-11-28
 
-One order covering every bring-up stage. Matches schematic draft 0.8.
+One order covering every bring-up stage. Matches schematic draft 0.10.
 
 How each price and stock figure was checked is in the last column:
 
@@ -41,6 +41,8 @@ DigiKey, Mouser and Newark refuse automated access, so nothing from them is live
 | 5 | 10k resistor, 1/4 W | R1, R2 | none |
 | 5 | 4.7k resistor, 1/4 W | R3, R4 | none |
 | 5 | 330 ohm resistor, 1/4 W | R5 | none |
+| 5 | 47 ohm resistor, 1/4 W | R7, R9 | none |
+| 5 | 68 ohm resistor, 1/4 W | R8 | none |
 | 2 | 3 mm LED | D2 | none |
 
 ## Connectors and sockets (0.1 in pitch)
@@ -52,7 +54,8 @@ DigiKey, Mouser and Newark refuse automated access, so nothing from them is live
 | 2 | 1x6 female socket strip | U6 row B, U7 | none |
 | 1 | 1x4 female socket strip | U5 | none |
 | 1 | 1x9 pin header | J4 | none |
-| 1 | 1x40 breakaway pin header | J5, J6, J7, spares | none |
+| 2 | 1x40 breakaway pin header | J5 to J11, 48 pins in all | none |
+| 1 | 10k x6 bussed resistor pack, SIP-7 (pin 1 common) | RN1. Part number and stock not checked | none |
 | 1 | 5.5 mm barrel Y-splitter, 1 female to 2 male | Wall wart to amp and J1 | none |
 | 1 | DC barrel jack, through-hole | J1 | none |
 

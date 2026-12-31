@@ -13,7 +13,7 @@ everything you need is in the repo.
 1. `README.md`
 2. `docs/2026-11-28_handoff.md` (measurement, decisions, open questions, risks, unverified items, parts list)
 3. `docs/2026-11-28_board_plan.md` (carrier-board concept, bring-up stages, pin assignments)
-4. `docs/2026-12-12_one-box_schematic.pdf` (schematic draft 0.8)
+4. `docs/2026-12-31_one-box_schematic.pdf` (schematic draft 0.10)
 
 The `docs/archive/2026-11-27_*` files are day-one notes for an abandoned two-box design. Where they
 conflict with the 11-28 files, the 11-28 files win.
@@ -84,7 +84,7 @@ One commit on main (f98d310).
 
 One box with the amp inside; Pico 2 W decoding S/PDIF in PIO (no Cirrus receiver chips); the
 legacy OLED_Encoder module on GP4 to GP10; Pololu #5267 for 5 V; built-in splitter using an
-SN74AHC125N (channel 1 passes the TV's signal; the other channels are tied off);
+SN74AHC125N (channel 1 passes the TV's signal; the other channels are spare, on J10);
 DAC powered from VSYS so it runs on USB power; a carrier PCB brought up in the stages listed in
 the board plan; BlueRigger splitter used only until the built-in one is proven.
 
