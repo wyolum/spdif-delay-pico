@@ -18,9 +18,9 @@ The soundbar's processing makes it about 17 ms late, so SyncUp delays the Bose p
   cross-correlation against the known signal, then track it).
 - Replaces the BlueRigger splitter and the DAC dongle, and houses the existing Lepy LP-2020A amp.
 
-## Status (2026-12-31, draft 0.10)
+## Status (2026-12-31, draft 0.11)
 
-Design only. Schematic draft 0.10 passes the netlist check and ERC, and the carrier board is routed.
+Design only. Schematic draft 0.11 passes the netlist check and ERC, and the carrier board is routed.
 No boards or parts ordered, no firmware, nothing bench tested.
 
 ## Layout of this repo
@@ -29,7 +29,7 @@ No boards or parts ordered, no firmware, nothing bench tested.
 |---|---|
 | `docs/2026-11-28_handoff.md` | Where things stand and what to do next |
 | `docs/2026-11-28_board_plan.md` | Carrier-board concept, bring-up stages, pin assignments |
-| `docs/2026-12-31_one-box_schematic.pdf` | Schematic draft 0.10 |
+| `docs/2026-12-31_one-box_schematic.pdf` | Schematic draft 0.11 |
 | `docs/2026-11-28_parts_order.md` | Parts order for all stages, with how each figure was checked |
 | `docs/2026-12-31_board_routed_front.png`, `_back.png` | Routed board, 124 x 66 mm, back panel edge at the top |
 | `kicad/` | KiCad project. The schematic is generated: edit `gen_schematic.py`, do not hand-edit the `.kicad_sch` |

@@ -58,11 +58,11 @@ PLACE = {
     # bulk capacitor beside the Pico's VSYS and GND pins
     "C4": (0, 78.3, 1.95),
     # 5 V supply, left side, away from the DAC
-    "U5": (90, 5.0, 20.0),
+    "U5": (0, 5.06, 20.3),
     "D1": (0, 4.0, 41.0),
-    # input protection between the barrel jack and the regulator
-    "F1": (0, 5.0, 27.5),
-    "D3": (0, 4.0, 34.5),
+    # input protection, beside the regulator: F1 is too tall to go under the module
+    "F1": (0, 18.4, 26.4),
+    "D3": (0, 17.4, 31.0),
     # 33 pF on the receiver output, next to U2
     "C5": (0, 21.0, 14.6),
     # reset button, toward the front edge
@@ -71,7 +71,7 @@ PLACE = {
     # optical buffer, behind the two TOSLINK jacks, with its spare channels on J10 and their pull-ups RN1
     "U3": (0, 30.5, 16.0),
     "C3": (90, 42.0, 16.0),
-    "J10": (90, 18.9, 36.0),
+    "J10": (90, 18.9, 37.2),
     "RN1": (0, 20.5, 43.0),
     "R1": (0, 21.0, 46.8),
     "R2": (90, 47.6, 16.0),
@@ -100,7 +100,8 @@ PLACE = {
 # Parts in gaps too tight for the grid nudge. They keep the exact position given in PLACE.
 NO_NUDGE = {"C2", "C4"}
 # Reference labels that would otherwise land on a neighbour: (x, y) of the text centre.
-LABEL_AT = {"C1": (35.0, 10.1), "C2": (35.8, 2.0), "C3": (45.9, 19.0), "C5": (24.1, 18.8), "U1": (66.5, 25.0),
+LABEL_AT = {"RN1": (40.4, 44.5), "F1": (27.4, 28.0), "D3": (22.5, 34.75), "D1": (18.0, 42.5),
+            "C1": (35.0, 10.1), "C2": (35.8, 2.0), "C3": (45.9, 19.0), "C5": (24.1, 18.8), "U1": (66.5, 25.0),
             "U2": (25.0, 10.7), "U4": (45.6, 10.7), "U6": (106.5, 15.0), "U8": (109.2, 51.6),
             "R1": (34.6, 48.3), "R3": (34.6, 51.5), "R4": (34.6, 54.6), "R5": (94.9, 43.9), "R8": (94.9, 40.0), "R9": (94.9, 48.3)}
 
@@ -120,14 +121,14 @@ PIN_TEXT = [
     ("J5", "above", _num("TX", "RX", "GND")),
     ("J6", "below", _num("OPT IN", "OPT OUT", "BCK", "LRCK", "DATA", "MIC", "MUTE", "GND")),
     ("J7", "below", _num("12V", "5V", "VSYS", "3V3", "GND", "5VEN")),
-    ("U5", "below", _num("EN", "VIN", "GND", "5V")),
+    ("U5", "above", _num("EN", "VIN", "GND", "5V")),
     ("U7", "above", _num("3V", "GND", "BCLK", "DOUT", "LRCL", "SEL")),
     ("U8", "above", _num("OUT", "GND", "3V3")),
 ]
 # Other printed text: (text, x, y, height) of the centre.
 BOARD_TEXT = [
-    ("12V IN", 14.0, 17.2, 1.0), ("OPTICAL IN", 24.8, 13.2, 1.0), ("OPTICAL OUT", 45.6, 13.2, 1.0),
-    ("RESET", 46.5, 58.0, 1.0), ("SyncUp 0.10", 66.5, 61.0, 1.5), ("5V SUPPLY", 9.2, 19.3, 0.8),
+    ("12V IN", 13.3, 16.4, 1.0), ("OPTICAL IN", 24.8, 13.2, 1.0), ("OPTICAL OUT", 45.6, 13.2, 1.0),
+    ("RESET", 46.5, 58.0, 1.0), ("SyncUp 0.11", 66.5, 61.0, 1.5), ("5V SUPPLY", 10.16, 27.0, 0.8),
     ("POWER", 11.4, 46.4, 0.8), ("SPARE BUFFERS", 32.0, 34.9, 0.8), ("PICO", 50.1, 47.6, 0.8), ("PICO", 83.8, 29.3, 0.8),
     ("DAC", 93.0, 25.4, 0.8), ("LINE OUT", 120.4, 18.5, 0.8), ("LOGIC", 108.0, 31.8, 0.8), ("DAC MODULE", 106.5, 17.0, 0.8),
     ("OLED + KNOB", 21.6, 64.9, 0.8), ("SERIAL", 40.0, 64.9, 0.8), ("MIC", 89.6, 64.9, 0.8),
@@ -199,7 +200,7 @@ def add_text(board):
         board.Add(t)
 
     for ref, side, names in PIN_TEXT:
-        gap = 1.6 if ref != "U1" else (1.7 if "40" in names else 2.1)
+        gap = {"U5": 1.75}.get(ref, 1.6) if ref != "U1" else (1.7 if "40" in names else 2.1)
         pads = {p.GetNumber(): p.GetPosition() for p in board.FindFootprintByReference(ref).Pads()}
         for num, text in names.items():
             if num not in pads:

@@ -13,7 +13,7 @@ everything you need is in the repo.
 1. `README.md`
 2. `docs/2026-11-28_handoff.md` (measurement, decisions, open questions, risks, unverified items, parts list)
 3. `docs/2026-11-28_board_plan.md` (carrier-board concept, bring-up stages, pin assignments)
-4. `docs/2026-12-31_one-box_schematic.pdf` (schematic draft 0.10)
+4. `docs/2026-12-31_one-box_schematic.pdf` (schematic draft 0.11)
 
 The `docs/archive/2026-11-27_*` files are day-one notes for an abandoned two-box design. Where they
 conflict with the 11-28 files, the 11-28 files win.

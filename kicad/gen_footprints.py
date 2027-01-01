@@ -9,6 +9,7 @@ Sources for the geometry (none checked against a physical part yet):
       pages of the Cliff datasheets (R v1.0 2016-07-28, T v2.1 2023-07-11). Both parts share one layout.
   Adafruit #6250 / #6251: pad positions parsed from Adafruit's Eagle board file,
       github.com/adafruit/Adafruit-PCM510x-I2S-DAC-PCB.
+  Pololu #5267: Pololu's dimension drawing for items 5266-5269, 2025-12-19. Size confirmed on a #5266 (Justin, 2026-12-31).
   Pico: KiCad's own Module:RaspberryPi_Pico_Common_THT (KiCad libraries, CC-BY-SA 4.0 with the design
       exception), copied with the printed outline cut back where the USB end passes the board edge.
 Printed outlines stop short of the board edge, so none is clipped: these parts all hang over it.
@@ -111,6 +112,25 @@ def adafruit_pcm510x():
                      "1x6 socket row, rows 15.24 mm apart. Generated from Adafruit's board file, not checked on a part.", b)
 
 
+def pololu_apm81815():
+    """Pololu #5267 on a 1x4 socket, parts side up. Origin at pin 1 (EN); the module extends toward +Y.
+
+    Drawing: board 10.2 x 19.1 mm, four holes at 2.54 mm pitch, 1.27 mm from the end and side edges.
+    From above with the holes at the top, the pins read EN, VIN, GND, VOUT from left to right.
+    The outline is on F.Fab and in the courtyard so nothing is placed under the module: it sits only
+    about 11 mm above the board.
+    """
+    x0, x1, y0, y1 = -1.29, 8.91, -1.27, 17.83
+    b = [text("reference", "REF**", 3.81, 9.0, "F.SilkS"), text("value", "Pololu_APM81815", 3.81, 11.0, "F.Fab")]
+    b += [pad(str(i + 1), i * P, 0, (1.7, 1.7), 1.0, first=(i == 0)) for i in range(4)]
+    b += rect(x0, y0, x1, y1, "F.Fab", 0.1)
+    b += rect(x0 - 0.12, y0 - 0.12, x1 + 0.12, y1 + 0.12, "F.SilkS", 0.12)
+    b += rect(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5, "F.CrtYd", 0.05)
+    b.append(text("user", "PARTS UP", 3.81, 13.2, "F.SilkS"))
+    return footprint("Pololu_APM81815", "Pololu 5266-5269 APM81815 step-down carrier on a 1x4 socket, parts side up. "
+                     "Pins EN VIN GND VOUT. Generated from Pololu's drawing.", b)
+
+
 def pico():
     """KiCad's stock Pico footprint with the front silkscreen cut at y = -1.65 (the board edge is at -1.905)."""
     name, cut = "RaspberryPi_Pico_Common_THT", -1.65
@@ -140,7 +160,7 @@ def pico():
     return out.replace(f'(footprint "{name}"', '(footprint "Pico_board_edge"', 1).replace('(descr "', '(descr "KiCad stock footprint, outline cut at the board edge by gen_footprints.py. ', 1)
 
 
-FOOTPRINTS = {"Pico_board_edge": pico, "Cliff_FCR684205": cliff_toslink, "Adafruit_PCM510x_6250_6251": adafruit_pcm510x}
+FOOTPRINTS = {"Pololu_APM81815": pololu_apm81815, "Pico_board_edge": pico, "Cliff_FCR684205": cliff_toslink, "Adafruit_PCM510x_6250_6251": adafruit_pcm510x}
 
 if __name__ == "__main__":
     if len(sys.argv) != 1:

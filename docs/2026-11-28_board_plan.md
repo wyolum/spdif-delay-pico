@@ -1,6 +1,6 @@
 # SyncUp carrier board plan, 2026-11-28
 
-Schematic: `kicad/spdif-delay-pico.kicad_sch`, draft 0.10 (PDF in this folder). Board routed, not yet reviewed or ordered.
+Schematic: `kicad/spdif-delay-pico.kicad_sch`, draft 0.11 (PDF in this folder). Board routed, not yet reviewed or ordered.
 
 ## Board concept
 
@@ -62,6 +62,9 @@ Pico's 3V3_OUT. The soundbar feed survives a firmware crash, not an unplugged Pi
   to 4 are spare, R6 is removed, and GP12 and GP13 are free (draft 0.8).
 - **Every unused pin is broken out (draft 0.10).** J8 to J11, plus EN on J7. All of it is 3.3 V logic except
   VBUS (5 V). A spare buffer channel turns on when its OE pin is pulled low. Every header pin is named on both sides of the board.
+- **Regulator flat, parts up (draft 0.11).** U5 has a full-size module outline, and nothing is placed under it:
+  F1 and D3 were there and are now beside it. Standing it on a right-angle header was considered and
+  dropped (Justin, 2026-12-31): the board would not get smaller and the box would have to be taller.
 - **Input protection (draft 0.8, from the 2026-12-09 review).** F1 limits a short on the board and D3
   blocks a reversed plug. The Pololu module has no reverse-voltage protection of its own (its
   product page, checked 2026-12-12). 1N5817 is rated 20 V reverse, so it suits a 12 V supply only.
@@ -75,7 +78,7 @@ Pico's 3V3_OUT. The soundbar feed survives a firmware crash, not an unplugged Pi
 - **Pololu tested alone first.** In stage 7, plug in U5 with the Pico removed and read J7 before
   anything else sees 5 V.
 
-## Pin assignments (draft 0.10)
+## Pin assignments (draft 0.11)
 
 | GPIO | Signal | GPIO | Signal |
 |---|---|---|---|

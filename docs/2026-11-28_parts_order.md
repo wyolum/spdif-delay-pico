@@ -1,6 +1,6 @@
 # SyncUp parts order, 2026-11-28
 
-One order covering every bring-up stage. Matches schematic draft 0.10.
+One order covering every bring-up stage. Matches schematic draft 0.11.
 
 How each price and stock figure was checked is in the last column:
 
