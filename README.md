@@ -60,6 +60,11 @@ It needs KiCad's own Python. The DRC step also fills the ground zones and saves 
     kicad-cli pcb drc --refill-zones --save-board --severity-all --schematic-parity \
         -o drc.rpt spdif-delay-pico.kicad_pcb
 
+## Checking a schematic's connections
+
+`kicad/expected_nets.json` lists every net and its pins. `check_netlist.py` compares a netlist
+against it, from any schematic in any folder. If a connection is meant to change, edit the list too.
+
 ## License
 
 Copyright 2026 WyoLum.
